@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.db
+flask_session/
+node_modules/
+dist/
+.vscode/

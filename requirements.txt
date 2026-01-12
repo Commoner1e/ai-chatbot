@@ -1,0 +1,7 @@
+flask
+flask-session
+openai
+python-dotenv
+groq
+requests
+flask-sqlalchemy

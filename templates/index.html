@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>AI Assistant</h2>
+                <button id="new-chat-btn">+ New Chat</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <!-- Chat history items will appear here -->
+            </div>
+            <div class="sidebar-footer">
+                <p>Standalone AI App</p>
+            </div>
+        </aside>
+
+        <main class="chat-area">
+            <header class="chat-header">
+                <span id="model-indicator">AI Assistant (Groq Cloud Professional Mode)</span>
+            </header>
+
+            <div id="messages-container" class="messages-container">
+                {% if history %}
+                {% for msg in history %}
+                <div class="message {{ msg.role }}-message">{{ msg.content }}</div>
+                {% endfor %}
+                {% else %}
+                <div class="message bot-message pulse">
+                    Greetings. I am your standalone AI assistant. How can I assist you today?
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="input-wrapper">
+                <div class="input-container">
+                    <textarea id="user-input" placeholder="Message AI Assistant..." rows="1"></textarea>
+                    <button id="send-btn">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
